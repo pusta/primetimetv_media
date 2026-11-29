@@ -4,23 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a1020">
-  <meta name="description" content="Turn your Jellyfin library into 24/7 TV channels you can tune into. PrimeTime TV is open source and self-hosted.">
+  <meta name="description" content="Turn your Jellyfin library into 24/7 TV channels you can tune into. Primetime TV is open source and self-hosted.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PrimeTime TV — Your library. Live on air.">
+  <meta property="og:title" content="Primetime TV — Your library. Live on air.">
   <meta property="og:description" content="Build 24/7 channels from your Jellyfin library and see what’s on.">
   <meta property="og:url" content="https://primetimetv.media/">
   <link rel="canonical" href="https://primetimetv.media/">
   <link rel="icon" href="assets/primetime-app-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="guide.js" defer></script>
-  <title>PrimeTime TV — Your library. Live on air.</title>
+  <link rel="stylesheet" href="styles.css?v=sample-video">
+  <script src="guide.js?v=sample-video" defer></script>
+  <title>Primetime TV — Your library. Live on air.</title>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-content">
       <a class="brand" href="./">
-        <img src="assets/primetime-wordmark-dark.svg" width="1360" height="240" alt="PrimeTime TV">
+        <img src="assets/primetime-wordmark-dark.svg" width="1360" height="240" alt="Primetime TV">
       </a>
       <nav aria-label="Main navigation">
         <a href="#features">Features</a>
@@ -41,8 +41,8 @@
           <h1 id="hero-title">Your library.<br><span>Live on air.</span></h1>
           <p class="lede">Turn your Jellyfin movies and shows into 24/7 channels. Open the guide, pick a channel, and tune in to whatever’s on.</p>
           <div class="actions">
-            <a class="button primary" href="setup/">Get started</a>
-            <a class="button secondary" href="#guide">Explore the guide</a>
+            <a class="button primary" href="setup/">Install PrimeTime TV Server</a>
+            <button class="button secondary" type="button" disabled>Client Apps (Coming Soon)</button>
           </div>
         </div>
 
@@ -57,12 +57,25 @@
               <h2 id="show-title">Coastlines</h2>
               <p id="show-time">8:00–9:00 PM</p>
               <p id="show-description">Along the wild edge of the Pacific.</p>
+              <button class="button secondary sample-play" type="button" aria-controls="sample-player" hidden>
+                <span aria-hidden="true"></span> Play sample
+              </button>
+            </div>
+            <div class="sample-player" id="sample-player" hidden>
+              <div class="sample-player-bar">
+                <p>Coastlines · 8 sec · Silent</p>
+                <button class="button secondary sample-close" type="button">Back to guide</button>
+              </div>
+              <video controls playsinline preload="none" aria-label="Coastlines" src="assets/coastlines-preview.mp4">
+                Your browser does not support embedded video.
+              </video>
+              <p class="sample-error" role="status"></p>
             </div>
             <div class="schedule" role="group" aria-label="Sample programming schedule">
               <div class="schedule-head"><span>Channel</span><span>8:00 PM</span><span>9:00 PM</span></div>
               <div class="schedule-row nature" data-theme="nature" data-channel="Nature">
                 <div class="channel"><span>01</span> Nature</div>
-                <button class="program current" type="button" aria-pressed="true" data-art="coastlines" data-time="8:00–9:00 PM" data-description="Along the wild edge of the Pacific.">Coastlines</button>
+                <button class="program current" type="button" aria-pressed="true" data-art="coastlines" data-sample data-time="8:00–9:00 PM" data-description="Along the wild edge of the Pacific.">Coastlines</button>
                 <button class="program" type="button" aria-pressed="false" data-time="9:00–10:00 PM" data-description="Wildlife thrives above the tree line.">Above the Pines</button>
               </div>
               <div class="schedule-row cinema" data-theme="cinema" data-channel="Cinema">
@@ -97,7 +110,7 @@
         <article>
           <div class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11m6-11v11"/></svg></div>
           <h3>See what’s on all week</h3>
-          <p>Browse your channels in one color-coded guide. PrimeTime schedules programs back-to-back and shows what’s coming up to seven days ahead.</p>
+          <p>Browse your channels in one color-coded guide. Primetime TV schedules programs back-to-back and shows what’s coming up to seven days ahead.</p>
         </article>
         <article>
           <div class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9Z"/></svg></div>
@@ -112,7 +125,7 @@
         <div>
           <p class="eyebrow">Setup</p>
           <h2 id="setup-title">Ready to tune in?</h2>
-          <p>Run PrimeTime alongside your Jellyfin server with Docker Compose. On your first visit, connect Jellyfin and choose the libraries you want to use.</p>
+          <p>Run Primetime TV alongside your Jellyfin server with Docker Compose. On your first visit, connect Jellyfin and choose the libraries you want to use.</p>
           <a class="button primary" href="setup/">Read the setup guide</a>
         </div>
         <img src="assets/primetime-app-icon.svg" alt="" width="128" height="128" loading="lazy">
@@ -121,12 +134,16 @@
   </main>
 
   <footer class="shell site-footer">
-    <a class="brand" href="#top"><img src="assets/primetime-wordmark-dark.svg" width="1360" height="240" alt="PrimeTime TV"></a>
+    <a class="brand" href="#top"><img src="assets/primetime-wordmark-dark.svg" width="1360" height="240" alt="Primetime TV"></a>
     <nav aria-label="Footer navigation">
       <a href="https://jellyfin.org/">Jellyfin</a>
       <a href="https://github.com/pusta/primetime_tv/issues">Report an issue</a>
       <a href="./LICENSE">Site license</a>
     </nav>
+    <div class="footer-notice">
+      <p>© 2026 PrimeTime TV</p>
+      <p>Primetime TV is not affiliated with the Jellyfin project.</p>
+    </div>
   </footer>
 </body>
 </html>
