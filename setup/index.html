@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1020">
+  <meta name="description" content="Install PrimeTime TV with Docker, connect Jellyfin, and start watching your own scheduled channels.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Set up PrimeTime TV">
+  <meta property="og:description" content="Install PrimeTime TV, connect Jellyfin, and start watching.">
+  <meta property="og:url" content="https://primetimetv.media/setup/">
+  <link rel="canonical" href="https://primetimetv.media/setup/">
+  <link rel="icon" href="../assets/primetime-app-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <title>Set up PrimeTime TV</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-content">
+      <a class="brand" href="../">
+        <img src="../assets/primetime-wordmark-dark.svg" width="1360" height="240" alt="PrimeTime TV">
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../#features">Features</a>
+        <a href="./" aria-current="page">Setup</a>
+        <a class="github-link" href="https://github.com/pusta/primetime_tv">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.5-.29-5.12-1.25-5.12-5.56 0-1.23.44-2.24 1.16-3.03-.11-.29-.5-1.44.12-3 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.65 0C17 5.07 17.95 5.37 17.95 5.37c.62 1.56.23 2.71.12 3 .72.79 1.16 1.8 1.16 3.03 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="docs-hero" aria-labelledby="setup-title">
+      <div class="shell">
+        <p class="eyebrow">Setup guide</p>
+        <h1 id="setup-title">Get PrimeTime TV running.</h1>
+        <p class="lede">Run PrimeTime in Docker, connect your Jellyfin library, and start building channels. Initial setup takes about 10 minutes, plus time to scan your library.</p>
+      </div>
+    </section>
+
+    <div class="shell docs-layout">
+      <nav class="docs-toc" aria-labelledby="contents-title">
+        <h2 id="contents-title">On this page</h2>
+        <ul>
+          <li><a href="#requirements">What you’ll need</a></li>
+          <li><a href="#install">Install PrimeTime</a></li>
+          <li><a href="#setup-code">Find your setup code</a></li>
+          <li><a href="#first-run">Connect Jellyfin</a></li>
+          <li><a href="#settings">Configure settings</a></li>
+          <li><a href="#apps">Link an Apple device</a></li>
+          <li><a href="#updates">Update PrimeTime</a></li>
+          <li><a href="#backups">Back up and restore</a></li>
+          <li><a href="#remote-access">Watch away from home</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+          <li><a href="#commands">Handy commands</a></li>
+        </ul>
+      </nav>
+
+      <article class="docs-content" aria-label="PrimeTime TV setup instructions">
+        <section id="requirements">
+          <h2>What you’ll need</h2>
+          <ul>
+            <li><strong>A Jellyfin server</strong> with at least one movie or TV library.</li>
+            <li><strong>An always-on computer</strong> such as your Jellyfin host, a NAS, a home server, a Mac or PC, or a Raspberry Pi 4 or 5.</li>
+            <li><strong>Docker with Compose.</strong> Docker Desktop, OrbStack, and Docker Engine with the Compose plugin all work. You can also deploy a Compose stack in Portainer or Dockge.</li>
+          </ul>
+          <p>PrimeTime supports <code>amd64</code> and <code>arm64</code>, including Apple Silicon. Jellyfin handles video conversion, so PrimeTime needs little CPU and no graphics card. Video passes through PrimeTime to your devices, so a wired connection helps.</p>
+        </section>
+
+        <section id="install">
+          <h2>1. Install PrimeTime</h2>
+          <p>On the computer that will run PrimeTime, create a folder, download the Compose file and settings template, and start the container.</p>
+          <pre tabindex="0"><code>mkdir primetime &amp;&amp; cd primetime &amp;&amp;
+  curl -fsSLO https://raw.githubusercontent.com/pusta/primetime_tv/main/docker-compose.yml &amp;&amp;
+  curl -fsSL https://raw.githubusercontent.com/pusta/primetime_tv/main/.env.example -o .env &amp;&amp;
+  docker compose up -d</code></pre>
+          <p>PrimeTime listens on port <strong>8080</strong> by default. Use the same folder for later <code>docker compose</code> commands.</p>
+
+          <details>
+            <summary>Install with a single Docker command</summary>
+            <pre tabindex="0"><code>docker run -d --name primetime --restart unless-stopped \
+  -p 8080:8080 \
+  -v primetime-data:/data \
+  -e TZ=America/New_York \
+  --add-host host.docker.internal:host-gateway \
+  ghcr.io/pusta/primetime_tv:latest</code></pre>
+          </details>
+          <details>
+            <summary>Add PrimeTime to your existing Jellyfin Compose stack</summary>
+            <p>Add the <code>primetime</code> service and named volume to the corresponding sections of your existing Compose file. If your Jellyfin service uses a custom network, attach PrimeTime to that network as well.</p>
+            <pre tabindex="0"><code>services:
+  primetime:
+    image: ghcr.io/pusta/primetime_tv:latest
+    container_name: primetime
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      TZ: America/New_York
+    volumes:
+      - primetime-data:/data
+
+volumes:
+  primetime-data:</code></pre>
+            <p>Run <code>docker compose up -d primetime</code> or redeploy the stack in Portainer or Dockge. If the Jellyfin service is named <code>jellyfin</code>, use <code>http://jellyfin:8096</code> during setup.</p>
+          </details>
+        </section>
+
+        <section id="setup-code">
+          <h2>2. Find your setup code</h2>
+          <p>PrimeTime logs a one-time setup code each time it starts until you create the admin account.</p>
+          <pre tabindex="0"><code>docker compose logs primetime</code></pre>
+          <p>Look for <samp>No admin account yet</samp> and copy the code on that line. If you used <code>docker run</code>, view the log with <code>docker logs primetime</code>.</p>
+        </section>
+
+        <section id="first-run">
+          <h2>3. Connect Jellyfin</h2>
+          <p>Open PrimeTime at the address of the computer running it, followed by port <code>8080</code>, for example <code>http://192.168.1.20:8080</code>.</p>
+          <ol>
+            <li><strong>Create the admin account.</strong> Enter the setup code and choose a username and password for PrimeTime.</li>
+            <li><strong>Connect Jellyfin.</strong> Enter the address from the table below and choose how to sign in.
+              <ul>
+                <li><strong>API key (recommended).</strong> In Jellyfin, open <strong>Dashboard → API Keys</strong>, create a key named “PrimeTime,” and paste it in.</li>
+                <li><strong>Username and password.</strong> PrimeTime signs in once and stores the access token Jellyfin returns.</li>
+              </ul>
+              Choose <strong>Test connection</strong>, then <strong>Save and continue</strong>.
+            </li>
+            <li><strong>Choose your libraries.</strong> Select the libraries to use and choose <strong>Confirm and scan</strong>.</li>
+            <li><strong>Wait for the first scan.</strong> PrimeTime opens the Guide when it finishes. From there you can add channels and start watching.</li>
+          </ol>
+          <h3 id="jellyfin-address">Which Jellyfin address should I use?</h3>
+          <p>From inside the PrimeTime container, <code>localhost</code> points to PrimeTime’s container.</p>
+          <table>
+            <thead><tr><th scope="col">Where Jellyfin runs</th><th scope="col">Address to enter</th></tr></thead>
+            <tbody>
+              <tr><td>On the same computer, outside Docker</td><td><code>http://host.docker.internal:8096</code></td></tr>
+              <tr><td>In the same Compose stack</td><td><code>http://jellyfin:8096</code>, using the service name</td></tr>
+              <tr><td>On another computer on your network</td><td><code>http://192.168.x.x:8096</code> or its hostname</td></tr>
+            </tbody>
+          </table>
+          <p>If Jellyfin uses a base path such as <code>/jellyfin</code>, add it to the end of the address.</p>
+        </section>
+
+        <section id="settings">
+          <h2>4. Configure settings <span>(optional)</span></h2>
+          <p>If you used the downloaded Compose file, edit <code>.env</code> in your PrimeTime folder. If you added PrimeTime to an existing stack, change the service’s port or environment settings in that stack. Apply changes with <code>docker compose up -d</code> or redeploy the stack.</p>
+          <table>
+            <thead><tr><th scope="col">Setting</th><th scope="col">What it controls</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>TZ</code></th><td>Time zone for server logs, such as <code>America/New_York</code>. The guide uses each viewer’s local time.</td></tr>
+              <tr><th scope="row"><code>PRIMETIME_HTTP_PORT</code></th><td>Host port for the web app and API. Defaults to <code>8080</code>. Try <code>8090</code> if the default is taken.</td></tr>
+              <tr><th scope="row"><code>PRIMETIME_PUBLIC_URL</code></th><td>Address for app sign-in QR codes, such as <code>http://192.168.1.20:8080</code>. An <code>https://</code> URL requires HTTPS for sign-in.</td></tr>
+            </tbody>
+          </table>
+          <details>
+            <summary>Additional settings</summary>
+            <table>
+              <thead><tr><th scope="col">Setting</th><th scope="col">Default and behavior</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PRIMETIME_IMAGE_TAG</code></th><td><code>latest</code>. Selects the release or development build.</td></tr>
+                <tr><th scope="row"><code>PRIMETIME_BIND_ADDRESS</code></th><td>Empty, which listens on all interfaces. Use <code>127.0.0.1</code> for a reverse proxy on the same computer.</td></tr>
+                <tr><th scope="row"><code>PRIMETIME_LOG_LEVEL</code></th><td><code>Information</code>. Also accepts <code>Trace</code>, <code>Debug</code>, <code>Warning</code>, and <code>Error</code>.</td></tr>
+                <tr><th scope="row"><code>PRIMETIME_TRUSTED_PROXIES</code></th><td>Empty. Set it to the address PrimeTime sees for your reverse proxy.</td></tr>
+              </tbody>
+            </table>
+            <p><code>TZ</code> defaults to <code>UTC</code>, and <code>PRIMETIME_PUBLIC_URL</code> is empty by default.</p>
+          </details>
+        </section>
+
+        <section id="apps">
+          <h2>Link an Apple TV, iPhone, or iPad</h2>
+          <p>For app sign-in, first set <a href="#settings"><code>PRIMETIME_PUBLIC_URL</code></a> to an address your phone can reach.</p>
+          <ol>
+            <li>Open the PrimeTime app. It shows a QR code and a short code.</li>
+            <li>Scan the QR code with your phone and sign in to PrimeTime.</li>
+            <li>Approve the device.</li>
+          </ol>
+          <p>Manage linked devices under <strong>Settings → Devices</strong>. Linked apps can watch channels. Admin settings are managed in the browser.</p>
+        </section>
+
+        <section id="updates">
+          <h2>Update PrimeTime</h2>
+          <p>From your PrimeTime folder, pull the image and restart the service. Your channels, schedules, and settings are stored in a Docker volume.</p>
+          <pre tabindex="0"><code>docker compose pull primetime
+docker compose up -d primetime</code></pre>
+          <p>PrimeTime updates its database when a new version starts. <a href="#backups">Make a backup</a> before major upgrades so you have a copy from before the migration.</p>
+          <details>
+            <summary>Choose a version</summary>
+            <p>Set <code>PRIMETIME_IMAGE_TAG</code> in <code>.env</code>, or change the image tag in your custom stack.</p>
+            <table>
+              <thead><tr><th scope="col">Tag</th><th scope="col">What you get</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>latest</code></th><td>Newest release (default)</td></tr>
+                <tr><th scope="row"><code>1</code></th><td>Newest 1.x release</td></tr>
+                <tr><th scope="row"><code>1.4</code></th><td>Newest patch release in the 1.4 series</td></tr>
+                <tr><th scope="row"><code>1.4.0</code></th><td>One exact release</td></tr>
+                <tr><th scope="row"><code>edge</code></th><td>Newest development build, which may be unstable</td></tr>
+              </tbody>
+            </table>
+          </details>
+        </section>
+
+        <section id="backups">
+          <h2>Back up and restore</h2>
+          <p>PrimeTime stores its database and credential encryption keys in one Docker volume. These commands assume the Compose service and container are named <code>primetime</code> and run from the directory where you want to store the archive.</p>
+          <h3>Make a backup</h3>
+          <pre tabindex="0"><code>docker compose stop primetime
+docker run --rm --volumes-from primetime:ro -v "$PWD":/backup alpine \
+  tar czf /backup/primetime-data.tgz -C /data .
+docker compose start primetime</code></pre>
+          <p class="docs-note">Keep the archive private. It contains the keys that protect your saved Jellyfin credentials.</p>
+          <details>
+            <summary>Restore a backup</summary>
+            <p class="docs-note">Restoring replaces all current PrimeTime data. Save a separate copy of the current data first and use an archive you created and trust.</p>
+            <pre tabindex="0"><code>docker compose stop primetime
+docker run --rm --volumes-from primetime -v "$PWD":/backup:ro alpine \
+  sh -c 'tar tzf /backup/primetime-data.tgz &gt;/dev/null &amp;&amp;
+    find /data -mindepth 1 -maxdepth 1 -exec rm -rf {} + &amp;&amp;
+    tar xzf /backup/primetime-data.tgz -C /data'</code></pre>
+            <p>Once the restore succeeds, run <code>docker compose start primetime</code>.</p>
+          </details>
+        </section>
+
+        <section id="remote-access">
+          <h2>Watch away from home</h2>
+          <h3>Use a VPN (recommended)</h3>
+          <p>Connect back to your home network with a VPN such as Tailscale or WireGuard and use your home PrimeTime address.</p>
+          <details>
+            <summary>Use a reverse proxy with HTTPS</summary>
+            <p>Finish admin setup on your home network first and use a long, unique admin password. Point a hostname you control at your proxy, forward only the proxy’s HTTPS port, and keep port <code>8080</code> off the public internet. Configure the proxy to support long streaming responses without buffering.</p>
+            <h3>Proxy on the PrimeTime host</h3>
+            <p>Set these values in <code>.env</code>. Replace the example hostname and trusted proxy IP with your own. When Docker forwards the connection via its gateway, find that IP with the command below. The network name depends on your Compose project.</p>
+            <pre tabindex="0"><code>PRIMETIME_BIND_ADDRESS=127.0.0.1
+PRIMETIME_PUBLIC_URL=https://primetime.example.com
+PRIMETIME_TRUSTED_PROXIES=172.18.0.1</code></pre>
+            <pre tabindex="0"><code>docker network inspect primetime_default --format '{{(index .IPAM.Config 0).Gateway}}'</code></pre>
+            <p>Example Caddyfile for a proxy running directly on the same computer:</p>
+            <pre tabindex="0"><code>primetime.example.com {
+    reverse_proxy 127.0.0.1:8080
+    header Strict-Transport-Security "max-age=31536000"
+}</code></pre>
+            <h3>Proxy in Docker or on another computer</h3>
+            <p>For a containerized proxy, put it on a shared Docker network with PrimeTime. Remove PrimeTime’s published port, route the proxy to <code>primetime:8080</code>, and set <code>PRIMETIME_TRUSTED_PROXIES</code> to the proxy container’s fixed IP on that network. Keep the existing network connection PrimeTime uses to reach Jellyfin.</p>
+            <p>For a proxy on another computer, allow only that computer to reach PrimeTime’s published port using firewall rules that apply to Docker traffic. Route the proxy to the PrimeTime host’s LAN address and set <code>PRIMETIME_TRUSTED_PROXIES</code> to the proxy’s LAN IP.</p>
+            <p>From outside your network, confirm that HTTPS sign-in and playback work and that the direct port is unreachable. Under <strong>Settings → Streams</strong>, check that a stream shows the viewer’s address. Keep proxy logs private because playback URLs can authorize access while a stream lasts.</p>
+          </details>
+        </section>
+
+        <section id="troubleshooting">
+          <h2>Troubleshooting</h2>
+          <details>
+            <summary>I can’t find the setup code</summary>
+            <p>Check <a href="#setup-code">the container logs</a>. If you haven’t created an admin account, run <code>docker compose restart primetime</code> and check the logs again.</p>
+          </details>
+          <details>
+            <summary>PrimeTime can’t reach Jellyfin</summary>
+            <p>Check the <a href="#jellyfin-address">Jellyfin address table</a>. Include any base path and confirm Jellyfin is reachable from the PrimeTime container. If you share a Compose stack, check that both services are on the same network.</p>
+          </details>
+          <details>
+            <summary>Port 8080 is already in use</summary>
+            <p>Set <code>PRIMETIME_HTTP_PORT=8090</code> in <code>.env</code> and run <code>docker compose up -d</code>. In a custom stack, use <code>8090:8080</code> for the port mapping instead.</p>
+          </details>
+          <details>
+            <summary>The QR code opens the wrong address</summary>
+            <p>Set <a href="#settings"><code>PRIMETIME_PUBLIC_URL</code></a> to an address your phone can reach and run <code>docker compose up -d</code>.</p>
+          </details>
+          <details>
+            <summary>I can’t sign in over HTTP</summary>
+            <p>If your public URL starts with <code>https://</code>, use that HTTPS address to sign in.</p>
+          </details>
+          <details>
+            <summary>How do I know PrimeTime is running?</summary>
+            <p>On the PrimeTime host, run <code>curl http://localhost:8080/health</code>, using your configured port. A healthy server returns <samp>"status": "healthy"</samp>.</p>
+          </details>
+        </section>
+
+        <section id="commands">
+          <h2>Handy commands</h2>
+          <pre tabindex="0"><code>docker compose logs -f primetime  # Watch the logs
+docker compose ps                 # Check status and health
+docker compose restart primetime  # Restart PrimeTime
+docker compose stop primetime     # Stop PrimeTime and keep its data</code></pre>
+          <p>For a dedicated PrimeTime stack, <code>docker compose down</code> removes the container and preserves its volume. Adding <code>-v</code> permanently removes the stack’s named volumes, including the PrimeTime data volume.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="shell site-footer">
+    <a class="brand" href="../"><img src="../assets/primetime-wordmark-dark.svg" width="1360" height="240" alt="PrimeTime TV"></a>
+    <nav aria-label="Footer navigation">
+      <a href="https://jellyfin.org/">Jellyfin</a>
+      <a href="https://github.com/pusta/primetime_tv/issues">Report an issue</a>
+      <a href="../LICENSE">Site license</a>
+    </nav>
+  </footer>
+</body>
+</html>
