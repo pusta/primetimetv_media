@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a1020">
-  <meta name="description" content="Turn your Jellyfin library into 24/7 TV channels you can tune into. PrimeTime TV is open source and self-hosted.">
+  <meta name="description" content="Your Jellyfin library, reimagined as 24/7 live TV. Smart channels that program themselves. Open source and self-hosted.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PrimeTime TV — Your library. Live on air.">
-  <meta property="og:description" content="Build 24/7 channels from your Jellyfin library and see what’s on.">
+  <meta property="og:description" content="Smart 24/7 channels from your Jellyfin library. Flip it on and see what’s on.">
   <meta property="og:url" content="https://primetimetv.media/">
   <link rel="canonical" href="https://primetimetv.media/">
   <link rel="icon" href="assets/primetime-app-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=copy-refresh">
+  <link rel="stylesheet" href="styles.css?v=maker-voice">
   <script src="guide.js?v=sample-video" defer></script>
   <title>PrimeTime TV — Your library. Live on air.</title>
 </head>
@@ -37,14 +37,14 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="shell hero-layout">
         <div class="hero-copy">
-          <p class="eyebrow">Self-hosted TV for Jellyfin</p>
+          <p class="eyebrow"><span class="spark" aria-hidden="true">✦</span> Smart channels for Jellyfin</p>
           <h1 id="hero-title">Your library.<br><span>Live on air.</span></h1>
-          <p class="lede">Turn your Jellyfin movies and shows into 24/7 channels. Open the guide, pick a channel, and tune in to whatever’s on.</p>
+          <p class="lede">Stop scrolling. Start watching. PrimeTime TV turns your Jellyfin movies and shows into 24/7 channels that program themselves, so you can flip it on and see what’s on.</p>
           <div class="actions">
-            <a class="button primary" href="setup/">Install the server</a>
+            <a class="button primary" href="setup/">Get started free</a>
             <button class="button secondary" type="button" disabled>TV apps coming soon</button>
           </div>
-          <p class="hero-note">Open source · Self-hosted · Uses your existing Jellyfin server</p>
+          <p class="hero-note">Open source · Self-hosted · Built by one dev who missed channel surfing</p>
         </div>
 
         <figure class="guide-figure" id="guide">
@@ -100,34 +100,47 @@
     <section class="features section shell" id="features" aria-labelledby="features-title">
       <div class="section-heading">
         <p class="eyebrow">How it works</p>
-        <h2 id="features-title">Make your own lineup.</h2>
+        <h2 id="features-title">Your lineup, on autopilot.</h2>
       </div>
       <div class="features-grid">
         <article>
           <div class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6m-6 3h8"/></svg></div>
-          <h3>Build channels from Jellyfin</h3>
-          <p>Turn a collection, a favorite show, or a whole genre into a channel. Hand-pick every title, or let new matches join on their own.</p>
+          <h3>Smart channels</h3>
+          <p>Point a channel at a collection, a favorite show, or a whole genre. Hand-pick every title, or let new additions slot themselves in as your library grows.</p>
         </article>
         <article>
           <div class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11m6-11v11"/></svg></div>
-          <h3>See what’s on all week</h3>
-          <p>Browse every channel in one color-coded guide. PrimeTime TV schedules programs back to back and plans up to seven days ahead.</p>
+          <h3>A guide that plans itself</h3>
+          <p>PrimeTime TV schedules everything back to back and maps out the next seven days in one color-coded guide. Zero spreadsheets required.</p>
         </article>
         <article>
           <div class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9Z"/></svg></div>
-          <h3>Tune in from your browser</h3>
-          <p>Join a program already in progress, start it from the beginning, or jump back to live. Jellyfin handles the streaming and any video conversion.</p>
+          <h3>Instant tune-in</h3>
+          <p>Drop into whatever’s on right now, restart from the top, or snap back to live, right in your browser. Jellyfin does the heavy lifting on streaming.</p>
         </article>
+      </div>
+    </section>
+
+    <section class="section shell maker" id="maker" aria-labelledby="maker-title">
+      <div class="maker-card">
+        <p class="eyebrow">From the maker</p>
+        <h2 id="maker-title">I built this because I missed channel surfing.</h2>
+        <div class="maker-copy">
+          <p>My Jellyfin library was full of things I love, and I still spent half my evenings scrolling past them. What I actually wanted was the old feeling of turning on the TV and landing in the middle of something good.</p>
+          <p>So I built PrimeTime TV: a lightweight scheduling engine that sits next to Jellyfin, does the programming for you, and gets out of the way. It runs on your hardware, with no subscription.</p>
+          <p>I’m a team of one, so your <a href="https://github.com/pusta/primetime_tv/issues">issues and ideas</a> really do shape what I build next.</p>
+        </div>
+        <p class="maker-sign">— The PrimeTime TV developer</p>
       </div>
     </section>
 
     <section class="section shell" id="setup" aria-labelledby="setup-title">
       <div class="setup-panel">
         <div>
-          <p class="eyebrow">Setup</p>
-          <h2 id="setup-title">Ready to tune in?</h2>
-          <p>PrimeTime TV runs in Docker next to your Jellyfin server and needs no graphics card. Setup takes about 10 minutes: start the container, connect Jellyfin, and choose your libraries.</p>
-          <a class="button primary" href="setup/">Read the setup guide</a>
+          <p class="eyebrow">Get started</p>
+          <h2 id="setup-title">Ten minutes to prime time.</h2>
+          <p>One Docker container, right next to your Jellyfin server. No graphics card, no cloud account, no subscription. Spin it up, connect Jellyfin, pick your libraries, and you’re on air.</p>
+          <a class="button primary" href="setup/">Start the 10-minute setup</a>
         </div>
         <img src="assets/primetime-app-icon.svg" alt="" width="128" height="128" loading="lazy">
       </div>

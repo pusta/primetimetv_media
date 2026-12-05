@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a1020">
-  <meta name="description" content="Install PrimeTime TV with Docker, connect Jellyfin, and start watching your own scheduled channels.">
+  <meta name="description" content="Go from zero to 24/7 channels in about 10 minutes: install PrimeTime TV with Docker, connect Jellyfin, and start watching.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Set up PrimeTime TV">
-  <meta property="og:description" content="Install PrimeTime TV, connect Jellyfin, and start watching.">
+  <meta property="og:description" content="Zero to 24/7 channels in about 10 minutes.">
   <meta property="og:url" content="https://primetimetv.media/setup/">
   <link rel="canonical" href="https://primetimetv.media/setup/">
   <link rel="icon" href="../assets/primetime-app-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=copy-refresh">
+  <link rel="stylesheet" href="../styles.css?v=maker-voice">
   <title>Set up PrimeTime TV</title>
 </head>
 <body id="top">
@@ -36,8 +36,8 @@
     <section class="docs-hero" aria-labelledby="setup-title">
       <div class="shell">
         <p class="eyebrow">Setup guide</p>
-        <h1 id="setup-title">Get PrimeTime TV running.</h1>
-        <p class="lede">Run PrimeTime TV in Docker, connect your Jellyfin library, and start building channels. Initial setup takes about 10 minutes, plus time to scan your library.</p>
+        <h1 id="setup-title">Let’s get you on air.</h1>
+        <p class="lede">Grab a coffee. In about 10 minutes you’ll have PrimeTime TV running in Docker, connected to Jellyfin, and building channels, plus however long your library takes to scan. Every step is copy-and-paste friendly.</p>
       </div>
     </section>
 
@@ -133,7 +133,7 @@ volumes:
             <li><strong>Choose your libraries.</strong> Select the libraries to use and choose <strong>Confirm and scan</strong>.</li>
             <li><strong>Wait for the first scan.</strong> PrimeTime TV opens the Guide when it finishes. From there you can add channels and start watching.</li>
           </ol>
-          <p class="docs-note">That’s all you need to start watching at home. The rest of this guide covers optional settings, apps, updates, backups, and remote access.</p>
+          <p class="docs-note">You’re on air. That’s everything you need to start watching at home. The rest of this guide is optional: settings, apps, updates, backups, and watching on the go.</p>
           <h3 id="jellyfin-address">Which Jellyfin address should I use?</h3>
           <p>PrimeTime TV runs in its own container, so <code>localhost</code> refers to that container, not to your computer. Use one of these addresses instead.</p>
           <table>
@@ -208,7 +208,7 @@ docker compose up -d primetime</code></pre>
 
         <section id="backups">
           <h2>Back up and restore</h2>
-          <p>PrimeTime TV keeps its database and the keys that encrypt your saved credentials in one Docker volume. Run these commands from the folder where you want to save the archive. They assume the Compose service and container are both named <code>primetime</code>. If you used <code>docker run</code>, use <code>docker stop primetime</code> and <code>docker start primetime</code> in place of the Compose commands.</p>
+          <p>Future you will thank you for this one. PrimeTime TV keeps its database and the keys that encrypt your saved credentials in one Docker volume. Run these commands from the folder where you want to save the archive. They assume the Compose service and container are both named <code>primetime</code>. If you used <code>docker run</code>, use <code>docker stop primetime</code> and <code>docker start primetime</code> in place of the Compose commands.</p>
           <h3>Make a backup</h3>
           <pre tabindex="0"><code>docker compose stop primetime
 docker run --rm --volumes-from primetime:ro -v "$PWD":/backup alpine \
@@ -229,7 +229,7 @@ docker run --rm --volumes-from primetime -v "$PWD":/backup:ro alpine \
 
         <section id="remote-access">
           <h2>Watch away from home</h2>
-          <h3>Use a VPN (recommended)</h3>
+          <h3>Use a VPN (my recommendation)</h3>
           <p>Connect back to your home network with a VPN such as Tailscale or WireGuard, then use your usual PrimeTime TV address. PrimeTime TV stays off the public internet, and you don’t need to change your router.</p>
           <h3>Use a public HTTPS address</h3>
           <p>To connect without a VPN, put PrimeTime TV behind the Caddy reverse proxy so only Caddy is exposed to the internet. Follow <a href="#setup-b-reachable-from-the-internet">setup B</a> below.</p>
