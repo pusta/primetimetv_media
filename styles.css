@@ -51,6 +51,15 @@ nav a:hover { color: var(--ink); }
 h1, .section h2 { font-weight: 750; line-height: 1.01; letter-spacing: -.065em; text-wrap: balance; }
 h1 { margin-top: 16px; font-size: clamp(3.75rem, 6.45vw, 6rem); }
 h1 span { color: var(--teal); }
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  h1 span {
+    color: transparent;
+    background: linear-gradient(95deg, var(--teal) 10%, #8fb7ff 55%, #b5a2f7 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
+.spark { display: inline-block; margin-right: 4px; color: #b5a2f7; }
 .lede { margin-top: 24px; max-width: 34ch; color: var(--muted); font-size: clamp(1.125rem, 1.5vw, 1.25rem); line-height: 1.6; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
 .hero-note { margin-top: 18px; color: var(--muted); font-size: .875rem; }
@@ -161,7 +170,20 @@ figcaption { margin-top: 12px; text-align: center; }
 .feature-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 .features-grid h3 { font-size: 1.125rem; letter-spacing: -.02em; }
 .features-grid p, .setup-panel p:not(.eyebrow) { margin-top: 8px; color: var(--muted); line-height: 1.65; }
-#setup { padding-top: 0; }
+#setup, .maker { padding-top: 0; }
+.maker-card {
+  position: relative;
+  padding: clamp(24px, 5vw, 62px);
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background:
+    linear-gradient(#0d1628, #0d1628) padding-box,
+    linear-gradient(120deg, #5fe0cc80, #8fb7ff40 45%, #b5a2f780) border-box;
+}
+.maker-card h2 { max-width: 18ch; }
+.maker-copy { display: grid; gap: 14px; max-width: 62ch; margin-top: 22px; color: var(--muted); font-size: 1.0625rem; line-height: 1.7; }
+.maker-copy a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+.maker-sign { margin-top: 22px; color: var(--ink); font-weight: 650; }
 .setup-panel {
   display: grid;
   grid-template-columns: 1fr auto;
