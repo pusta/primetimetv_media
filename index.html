@@ -11,8 +11,8 @@
   <meta property="og:url" content="https://primetimetv.media/">
   <link rel="canonical" href="https://primetimetv.media/">
   <link rel="icon" href="assets/primetime-app-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=channel-ideas">
-  <script src="guide.js?v=sample-video" defer></script>
+  <link rel="stylesheet" href="styles.css?v=client-apps">
+  <script src="guide.js?v=client-apps" defer></script>
   <title>PrimeTime TV — Your library. Live on air.</title>
 </head>
 <body id="top">
@@ -42,7 +42,13 @@
           <p class="lede">Stop scrolling. Start watching. PrimeTime TV turns your Jellyfin movies and shows into 24/7 channels that program themselves, so you can flip it on and see what’s on.</p>
           <div class="actions">
             <a class="button primary" href="setup/">Get started free</a>
-            <button class="button secondary" type="button" disabled>TV apps coming soon</button>
+            <details class="app-menu">
+              <summary class="button secondary">Client apps <svg aria-hidden="true" viewBox="0 0 12 12"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></summary>
+              <ul>
+                <li><a href="https://apps.apple.com/us/app/primetime-tv/id6839860698">iOS <span>App Store</span></a></li>
+                <li class="app-pending">tvOS <span>Pending Approval</span></li>
+              </ul>
+            </details>
           </div>
           <p class="hero-note">Open source · Self-hosted · Built by one dev who missed channel surfing</p>
         </div>

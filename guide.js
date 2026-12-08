@@ -57,3 +57,16 @@ schedule.addEventListener("click", (event) => {
   showTime.textContent = program.dataset.time;
   showDescription.textContent = program.dataset.description;
 });
+
+const appMenu = document.querySelector(".app-menu");
+
+document.addEventListener("click", (event) => {
+  if (!appMenu.contains(event.target)) appMenu.open = false;
+});
+
+appMenu.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || !appMenu.open) return;
+
+  appMenu.open = false;
+  appMenu.querySelector("summary").focus();
+});

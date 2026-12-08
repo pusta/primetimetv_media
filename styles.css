@@ -80,6 +80,30 @@ h1 span { color: var(--teal); }
 .secondary { background: #101a2d; border-color: #324360; }
 .secondary:not(:disabled):hover { background: #1a2a42; border-color: var(--teal); }
 .secondary:disabled { color: var(--muted); }
+.app-menu { position: relative; }
+.app-menu summary { gap: 8px; list-style: none; cursor: pointer; }
+.app-menu summary::-webkit-details-marker { display: none; }
+.app-menu summary svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.app-menu[open] summary svg { transform: rotate(180deg); }
+.app-menu ul {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 250px;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid #324360;
+  border-radius: 10px;
+  background: #101a2d;
+  box-shadow: 0 18px 44px #020610cc;
+  list-style: none;
+}
+.app-menu a, .app-pending { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 12px; border-radius: 6px; font-size: .9375rem; font-weight: 650; }
+.app-menu a:hover { background: #1a2a42; }
+.app-menu a:focus-visible { outline-offset: -2px; }
+.app-menu li span { color: var(--teal); font-size: .8125rem; font-weight: 600; }
+.app-pending, .app-menu .app-pending span { color: var(--muted); }
 
 .guide-figure { min-width: 0; scroll-margin-top: 24px; }
 .guide-frame { overflow: hidden; background: #0c1425; border: 1px solid #354761; border-radius: 16px; box-shadow: 0 24px 68px #020610a6; }
@@ -236,6 +260,9 @@ figcaption { margin-top: 12px; text-align: center; }
   .github-link { padding: 7px; gap: 0; }
   .github-link svg { display: none; }
   .hero-layout { padding-block: 53px 40px; }
+  .actions { position: relative; }
+  .app-menu { position: static; }
+  .app-menu ul { right: 0; width: auto; }
   .schedule { --channel-width: 67px; padding-inline: 8px; }
   .channel { gap: 4px; padding-inline: 4px; }
   .program { padding-inline: 7px; }
