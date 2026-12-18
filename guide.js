@@ -57,3 +57,17 @@ schedule.addEventListener("click", (event) => {
   showTime.textContent = program.dataset.time;
   showDescription.textContent = program.dataset.description;
 });
+
+const promoPlay = document.querySelector(".promo-play");
+
+promoPlay.addEventListener("click", (event) => {
+  event.preventDefault();
+
+  const player = document.createElement("iframe");
+  player.src = `https://www.youtube-nocookie.com/embed/${promoPlay.dataset.videoId}?autoplay=1&rel=0&playsinline=1`;
+  player.title = "PrimeTime TV promo video";
+  player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  player.allowFullscreen = true;
+  promoPlay.replaceWith(player);
+  player.focus();
+});
